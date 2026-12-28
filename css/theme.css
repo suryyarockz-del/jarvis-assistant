@@ -1,0 +1,220 @@
+/* ==========================================================================
+   J.A.R.V.I.S. — Design System Tokens & Base Reset
+   Dark obsidian-navy theme with calm, precision arc-blue luminescence.
+   Optimized for English (Inter / Rajdhani / Orbitron) & Telugu (Noto Sans Telugu).
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-void: #02060d;
+  --bg-deep: #040b16;
+  --bg-panel: rgba(7, 18, 34, 0.72);
+  --bg-panel-solid: #071324;
+  --bg-elevated: rgba(10, 26, 48, 0.82);
+  --bg-input: rgba(4, 13, 26, 0.88);
+  --bg-user-bubble: linear-gradient(135deg, rgba(14, 116, 174, 0.34), rgba(6, 56, 98, 0.42));
+  --bg-ai-bubble: rgba(8, 22, 42, 0.76);
+
+  /* Arc-Blue Luminescence */
+  --arc-core: #e6fbff;
+  --arc-ice: #a5f3fc;
+  --arc-bright: #00d4ff;
+  --arc-sky: #38bdf8;
+  --arc-deep: #0284c7;
+  --arc-dim: rgba(0, 212, 255, 0.14);
+  --arc-glow-sm: 0 0 12px rgba(0, 212, 255, 0.28);
+  --arc-glow-md: 0 0 24px rgba(0, 212, 255, 0.34), 0 0 60px rgba(2, 132, 199, 0.16);
+  --arc-glow-lg: 0 0 36px rgba(0, 212, 255, 0.48), 0 0 90px rgba(0, 140, 220, 0.26);
+
+  /* Hairlines & Borders */
+  --line-subtle: rgba(56, 189, 248, 0.14);
+  --line-medium: rgba(56, 189, 248, 0.28);
+  --line-active: rgba(0, 212, 255, 0.62);
+
+  /* Semantic Status (Strictly no purple) */
+  --status-ok: #10b981;
+  --status-ok-glow: rgba(16, 185, 129, 0.42);
+  --status-listen: #22d3ee;
+  --status-think: #38bdf8;
+  --status-speak: #7dd3fc;
+  --status-warn: #f59e0b;
+  --status-warn-soft: rgba(245, 158, 11, 0.16);
+  --status-danger: #f43f5e;
+  --status-danger-soft: rgba(244, 63, 94, 0.16);
+
+  /* Text Hierarchy */
+  --text-primary: #eef7ff;
+  --text-secondary: #a8c7de;
+  --text-muted: #6a8ca8;
+  --text-accent: #7ce8ff;
+
+  /* Typography */
+  --font-display: 'Orbitron', 'Rajdhani', 'Inter', system-ui, sans-serif;
+  --font-hud: 'Rajdhani', 'Inter', 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --font-telugu: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Safe-area & Layout Dimensions */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --topbar-h: 58px;
+  --rail-w: 360px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduced glow preference */
+body[data-glow="low"] {
+  --arc-glow-sm: 0 0 6px rgba(0, 212, 255, 0.16);
+  --arc-glow-md: 0 0 12px rgba(0, 212, 255, 0.18);
+  --arc-glow-lg: 0 0 18px rgba(0, 212, 255, 0.22);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 35%, rgba(0, 128, 200, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 82%, rgba(0, 175, 230, 0.09) 0%, transparent 60%),
+    linear-gradient(180deg, #020710 0%, #040c18 48%, #02060d 100%);
+  position: relative;
+}
+
+/* Subtle CRT/Hologram horizon sheen without harsh grid clutter */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 212, 255, 0.015) 0px,
+    rgba(0, 212, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.45;
+  z-index: 0;
+}
+
+body[lang="te"],
+.lang-te {
+  font-family: var(--font-telugu);
+  line-height: 1.72;
+}
+
+/* Keep Telugu conjuncts/matras connected by removing Latin HUD tracking */
+body[lang="te"] .reactor-mode-code,
+body[lang="te"] .reactor-status-label,
+body[lang="te"] .mobile-state-title,
+body[lang="te"] .sheet-title,
+body[lang="te"] .telemetry-key,
+body[lang="te"] .telemetry-val,
+body[lang="te"] .protocol-title,
+body[lang="te"] .setting-group-title,
+body[lang="te"] .welcome-eyebrow,
+body[lang="te"] .brand-sub,
+body[lang="te"] .rail-footer {
+  font-family: var(--font-telugu);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 2px var(--arc-bright);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.42);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

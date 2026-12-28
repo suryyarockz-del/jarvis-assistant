@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030b18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta
+    name="description"
+    content="J.A.R.V.I.S. — Calm, intelligent bilingual (English & Telugu) personal AI assistant prototype for Android with voice input, text-to-speech, and an Iron Man inspired HUD."
+  />
+
+  <title>J.A.R.V.I.S. — Personal AI Assistant (English &amp; తెలుగు)</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Fonts: futuristic display + clean UI + crisp Telugu script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/hud.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body data-state="standby" data-glow="high">
+  <!-- Fast Holographic Boot Screen -->
+  <div id="bootOverlay" class="boot-overlay" aria-hidden="true">
+    <div class="boot-ring">
+      <div class="boot-core"></div>
+    </div>
+    <div class="boot-title">J.A.R.V.I.S.</div>
+    <div class="boot-sub">INITIALIZING NEURAL HUD · EN / తెలుగు</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top HUD Status Bar -->
+    <header class="hud-topbar">
+      <div class="brand-cluster">
+        <div class="brand-emblem">
+          <img src="./assets/icons/icon.svg" alt="JARVIS Arc Core" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">J.A.R.V.I.S.</span>
+          <span class="brand-sub">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="brandSubText">Neural Interface · STANDBY</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="langEnBtn" type="button" class="lang-btn active" aria-pressed="true">EN</button>
+          <button id="langTeBtn" type="button" class="lang-btn" aria-pressed="false">తెలుగు</button>
+        </div>
+
+        <button id="headerSpeakBtn" type="button" class="hud-icon-btn is-active" title="Toggle voice replies" aria-label="Toggle voice replies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+        </button>
+
+        <button id="openToolsBtn" type="button" class="hud-icon-btn" title="Notes & Commands" aria-label="Notes and commands">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span id="notesBadge" class="badge-count" hidden>0</span>
+        </button>
+
+        <button id="openSettingsBtn" type="button" class="hud-icon-btn" title="Settings" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Responsive Workspace -->
+    <div class="workspace">
+      <!-- Left HUD Arc Reactor Rail (Desktop / Landscape Tablets) -->
+      <aside class="reactor-rail" aria-label="Arc Reactor HUD">
+        <div class="reactor-stage hud-frame">
+          <div id="reactorTap" class="reactor-canvas-wrap" role="button" tabindex="0" aria-label="Activate voice input">
+            <canvas id="reactorCanvas"></canvas>
+            <div class="reactor-center-hit">
+              <span id="reactorModeCode" class="reactor-mode-code">STANDBY</span>
+              <span id="reactorHint" class="reactor-hint">Tap to speak</span>
+            </div>
+          </div>
+
+          <div class="reactor-meta">
+            <div id="reactorStatusLabel" class="reactor-status-label">J.A.R.V.I.S. · STANDBY</div>
+            <p id="reactorStatusDesc" class="reactor-status-desc">Calm, ready, and awaiting your instruction.</p>
+          </div>
+        </div>
+
+        <!-- Live Device Telemetry -->
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span id="telTimeKey" class="telemetry-key">Local Time</span>
+            <span id="telTimeVal" class="telemetry-val is-cyan">--:--:--</span>
+          </div>
+          <div class="telemetry-cell">
+            <span id="telLinkKey" class="telemetry-key">Network</span>
+            <span id="telLinkVal" class="telemetry-val">ONLINE</span>
+          </div>
+          <div class="telemetry-cell">
+            <span id="telPowerKey" class="telemetry-key">Power</span>
+            <span id="telPowerVal" class="telemetry-val">DEVICE N/A</span>
+          </div>
+          <div class="telemetry-cell">
+            <span id="telLangKey" class="telemetry-key">Language</span>
+            <span id="telLangVal" class="telemetry-val is-cyan">EN / TE</span>
+          </div>
+        </div>
+
+        <!-- Active Countdown Timer Widget -->
+        <div id="activeTimerCard" class="active-timer-card" hidden>
+          <div class="timer-card-info">
+            <span id="activeTimerLabel" class="timer-card-label">Timer</span>
+            <span id="activeTimerTime" class="timer-card-time">00:00</span>
+          </div>
+          <button id="cancelTimerBtn" type="button" class="voice-stop-pill">Cancel</button>
+        </div>
+
+        <!-- Quick Protocols -->
+        <div class="protocol-panel">
+          <div id="protocolsTitle" class="protocol-title">Quick Protocols</div>
+          <div class="protocol-list">
+            <button id="protoBriefBtn" type="button" class="protocol-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+              <span id="protoBriefLabel">Daily Brief</span>
+            </button>
+            <button id="protoTimeBtn" type="button" class="protocol-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="protoTimeLabel">Time &amp; Date</span>
+            </button>
+            <button id="protoFocusBtn" type="button" class="protocol-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9-4.03-9-9-4.97 0-9 4.03-9 9 0 4.97 4.03 9 9 9z"/></svg>
+              <span id="protoFocusLabel">Calm Focus</span>
+            </button>
+            <button id="protoNotesBtn" type="button" class="protocol-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="protoNotesLabel">My Notes</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="rail-footer">
+          <span id="railFooterLabel">OFFLINE-READY PROTOTYPE</span>
+          <span>v1.0.0</span>
+        </footer>
+      </aside>
+
+      <!-- Main AI Chat Interface -->
+      <main class="chat-panel">
+        <!-- Compact Reactor Strip on Android Phones -->
+        <div class="mobile-hud-strip">
+          <div id="mobileReactorTap" class="mobile-reactor-mini" role="button" tabindex="0" aria-label="Tap to speak">
+            <div class="mini-orb" aria-hidden="true"></div>
+            <div class="mobile-state-copy">
+              <span id="mobileStateTitle" class="mobile-state-title">STANDBY</span>
+              <span id="mobileStateSub" class="mobile-state-sub">Calm, ready, and awaiting your instruction.</span>
+            </div>
+          </div>
+          <div class="mobile-strip-meta">
+            <span id="mobileClock" class="mini-clock">--:--</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Conversation Stream -->
+        <section id="chatStream" class="chat-stream" aria-live="polite" aria-label="Conversation history"></section>
+
+        <!-- Live Voice Interim Feedback Bar -->
+        <div id="voiceLiveBar" class="voice-live-bar" hidden>
+          <div class="voice-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <span id="voiceLiveText" class="voice-live-text">Listening…</span>
+          <button id="voiceStopPill" type="button" class="voice-stop-pill">Stop</button>
+        </div>
+
+        <!-- Bottom Composer Dock -->
+        <div class="composer-dock">
+          <div class="composer-inner">
+            <div id="composerQuickRow" class="composer-quick-row" aria-label="Quick prompts"></div>
+
+            <form id="composerForm" class="composer-bar" autocomplete="off">
+              <label for="chatInput" class="sr-only">Message JARVIS</label>
+              <textarea
+                id="chatInput"
+                rows="1"
+                placeholder="Ask J.A.R.V.I.S. in English or తెలుగు…"
+                enterkeyhint="send"
+              ></textarea>
+
+              <button id="micBtn" type="button" class="composer-btn mic-btn" aria-label="Voice input" aria-pressed="false" title="Voice input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+
+              <button id="sendBtn" type="submit" class="composer-btn send-btn" aria-label="Send message" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Sheet Backdrop -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+
+  <!-- Settings Drawer / Mobile Bottom Sheet -->
+  <aside id="settingsSheet" class="hud-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle">
+    <div class="sheet-header">
+      <h2 id="settingsSheetTitle" class="sheet-title">System Settings</h2>
+      <button id="closeSettingsBtn" type="button" class="hud-icon-btn" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- Language & Persona -->
+      <div class="setting-group">
+        <div id="lblLangGroup" class="setting-group-title">Language &amp; Persona</div>
+
+        <div class="setting-field">
+          <label id="lblUiLang" class="setting-label" for="uiLangSelect">Interface Language</label>
+          <select id="uiLangSelect" class="hud-select">
+            <option value="en">English (en-IN)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div id="lblAutoDetect" class="setting-label">Auto-Detect Reply Language</div>
+            <div id="lblAutoDetectDesc" class="setting-desc">Reply in Telugu when you write or speak Telugu</div>
+          </div>
+          <label class="toggle-switch">
+            <input id="autoDetectToggle" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-field">
+          <label id="lblUserName" class="setting-label" for="userNameInput">How should J.A.R.V.I.S. address you?</label>
+          <input id="userNameInput" type="text" class="hud-input" placeholder="e.g., Sir, Ma’am, or your name" maxlength="40" />
+        </div>
+      </div>
+
+      <!-- Voice & TTS -->
+      <div class="setting-group">
+        <div id="lblVoiceGroup" class="setting-group-title">Voice &amp; Speech</div>
+
+        <div class="setting-row">
+          <div>
+            <div id="lblAutoSpeak" class="setting-label">Auto-Speak Replies</div>
+            <div id="lblAutoSpeakDesc" class="setting-desc">Read assistant responses aloud automatically</div>
+          </div>
+          <label class="toggle-switch">
+            <input id="autoSpeakToggle" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div id="lblChimes" class="setting-label">HUD Audio Chimes</div>
+            <div id="lblChimesDesc" class="setting-desc">Subtle tones when listening or timers end</div>
+          </div>
+          <label class="toggle-switch">
+            <input id="chimesToggle" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div class="setting-field">
+          <label id="lblVoiceEn" class="setting-label" for="voiceEnSelect">English Voice</label>
+          <select id="voiceEnSelect" class="hud-select"></select>
+        </div>
+
+        <div class="setting-field">
+          <label id="lblVoiceTe" class="setting-label" for="voiceTeSelect">Telugu Voice (తెలుగు)</label>
+          <select id="voiceTeSelect" class="hud-select"></select>
+          <div id="teVoiceNotice" class="voice-notice" hidden></div>
+        </div>
+
+        <div class="setting-field">
+          <label id="lblRate" class="setting-label" for="rateRange">Speech Rate</label>
+          <div class="range-row">
+            <input id="rateRange" type="range" min="0.7" max="1.35" step="0.02" value="0.96" />
+            <span id="rateVal" class="range-val">0.96×</span>
+          </div>
+        </div>
+
+        <div class="setting-field">
+          <label id="lblPitch" class="setting-label" for="pitchRange">Speech Pitch</label>
+          <div class="range-row">
+            <input id="pitchRange" type="range" min="0.7" max="1.3" step="0.02" value="0.94" />
+            <span id="pitchVal" class="range-val">0.94</span>
+          </div>
+        </div>
+
+        <button id="testVoiceBtn" type="button" class="btn-secondary">Test Voice</button>
+      </div>
+
+      <!-- Display -->
+      <div class="setting-group">
+        <div id="lblDisplayGroup" class="setting-group-title">HUD Visuals</div>
+        <div class="setting-field">
+          <label id="lblGlow" class="setting-label" for="glowSelect">Blue Glow Intensity</label>
+          <select id="glowSelect" class="hud-select">
+            <option id="optGlowHigh" value="high">Full HUD Glow</option>
+            <option id="optGlowLow" value="low">Subtle (Battery Saver)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Optional API Hook -->
+      <div class="setting-group">
+        <div id="lblApiGroup" class="setting-group-title">Optional Live AI Connection</div>
+        <p id="lblApiDesc" class="setting-desc"></p>
+        <div class="setting-field">
+          <label id="lblApiEndpoint" class="setting-label" for="apiEndpointInput">API Endpoint URL</label>
+          <input id="apiEndpointInput" type="url" class="hud-input" placeholder="https://api.openai.com/v1/chat/completions" />
+        </div>
+        <div class="setting-field">
+          <label id="lblApiKey" class="setting-label" for="apiKeyInput">API Key</label>
+          <input id="apiKeyInput" type="password" class="hud-input" placeholder="sk-..." autocomplete="off" />
+        </div>
+        <div class="setting-field">
+          <label id="lblApiModel" class="setting-label" for="apiModelInput">Model</label>
+          <input id="apiModelInput" type="text" class="hud-input" placeholder="gpt-4o-mini" />
+        </div>
+      </div>
+
+      <button id="saveSettingsBtn" type="button" class="btn-primary">Save Settings</button>
+
+      <!-- Data Actions -->
+      <div class="setting-group">
+        <div id="lblDataGroup" class="setting-group-title">Memory &amp; Controls</div>
+        <div class="btn-row">
+          <button id="exportChatBtn" type="button" class="btn-secondary">Export Chat</button>
+          <button id="clearChatBtn" type="button" class="btn-danger">Clear Chat</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notes & Voice Commands Drawer -->
+  <aside id="toolsSheet" class="hud-sheet" role="dialog" aria-modal="true" aria-labelledby="toolsSheetTitle">
+    <div class="sheet-header">
+      <h2 id="toolsSheetTitle" class="sheet-title">Notes &amp; Commands</h2>
+      <button id="closeToolsBtn" type="button" class="hud-icon-btn" aria-label="Close notes">✕</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="setting-group">
+        <div id="lblNotesGroup" class="setting-group-title">Saved Notes</div>
+        <form id="addNoteForm" style="display:flex; gap:8px;">
+          <input id="newNoteInput" type="text" class="hud-input" placeholder="Write a quick note…" />
+          <button id="addNoteBtn" type="submit" class="btn-primary">Save</button>
+        </form>
+        <div id="notesList" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+      </div>
+
+      <div class="setting-group">
+        <div id="lblCommandsGroup" class="setting-group-title">Try Saying / Typing</div>
+        <div id="commandExamples" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

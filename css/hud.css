@@ -1,0 +1,563 @@
+/* ==========================================================================
+   J.A.R.V.I.S. — Holographic HUD & Arc Reactor Stage Styles
+   ========================================================================== */
+
+/* Top HUD Header Bar */
+.hud-topbar {
+  position: relative;
+  z-index: 20;
+  height: calc(var(--topbar-h) + var(--safe-top));
+  padding: var(--safe-top) calc(14px + var(--safe-right)) 0 calc(14px + var(--safe-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(3, 10, 22, 0.94) 0%, rgba(4, 12, 26, 0.72) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.hud-topbar::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.55), transparent);
+  pointer-events: none;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.24) 0%, rgba(4, 18, 36, 0.85) 75%);
+  border: 1px solid var(--line-medium);
+  box-shadow: var(--arc-glow-sm);
+}
+
+.brand-emblem img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.42);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--status-ok);
+  box-shadow: 0 0 8px var(--status-ok-glow);
+  transition: background 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+}
+
+body[data-state="listening"] .status-dot {
+  background: var(--status-listen);
+  box-shadow: 0 0 10px var(--arc-bright);
+  animation: pulseDot 1s infinite ease-in-out;
+}
+
+body[data-state="thinking"] .status-dot {
+  background: var(--status-think);
+  box-shadow: 0 0 10px var(--arc-sky);
+  animation: pulseDot 0.65s infinite alternate;
+}
+
+body[data-state="speaking"] .status-dot {
+  background: var(--arc-core);
+  box-shadow: 0 0 12px var(--arc-bright);
+  animation: pulseDot 0.5s infinite alternate;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* Header Controls */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(3, 12, 24, 0.85);
+  border: 1px solid var(--line-subtle);
+}
+
+.lang-btn {
+  font-family: var(--font-hud);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  transition: all 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+
+.lang-btn.active {
+  color: #021222;
+  background: linear-gradient(135deg, #7eeeff, #00d4ff);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+}
+
+.hud-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: rgba(8, 24, 46, 0.65);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-secondary);
+  transition: all 0.2s var(--ease-out);
+}
+
+.hud-icon-btn:hover {
+  border-color: var(--line-active);
+  color: var(--arc-ice);
+  box-shadow: var(--arc-glow-sm);
+}
+
+.hud-icon-btn.is-active {
+  background: rgba(0, 212, 255, 0.16);
+  border-color: var(--line-active);
+  color: var(--arc-core);
+  box-shadow: var(--arc-glow-sm);
+}
+
+.hud-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--status-warn);
+  color: #09121e;
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.badge-count[hidden] {
+  display: none;
+}
+
+/* Reactor Side Rail (Desktop) / Collapsible Top Stage (Mobile) */
+.reactor-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 18px;
+  background: linear-gradient(180deg, rgba(5, 15, 30, 0.72) 0%, rgba(3, 10, 20, 0.54) 100%);
+  border-right: 1px solid var(--line-subtle);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Precision Corner Reticles */
+.hud-frame {
+  position: relative;
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(0, 212, 255, 0.52);
+  border-style: solid;
+}
+
+.hud-frame::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-frame::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.reactor-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.reactor-canvas-wrap {
+  position: relative;
+  width: min(260px, 72vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.reactor-canvas-wrap:hover {
+  transform: scale(1.02);
+}
+
+.reactor-canvas-wrap:active {
+  transform: scale(0.97);
+}
+
+#reactorCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.reactor-center-hit {
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.reactor-mode-code {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--arc-ice);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+  text-transform: uppercase;
+}
+
+.reactor-hint {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+
+.reactor-meta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reactor-status-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--arc-bright);
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
+}
+
+.reactor-status-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  max-width: 280px;
+}
+
+/* Telemetry Readout Cards inside Rail */
+.telemetry-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.telemetry-cell {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 20, 38, 0.72);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.telemetry-key {
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.telemetry-val {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telemetry-val.is-cyan {
+  color: var(--arc-ice);
+}
+
+/* Quick Protocol Buttons inside Rail */
+.protocol-panel {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.protocol-title {
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.protocol-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.protocol-btn {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 22, 42, 0.68);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: all 0.2s var(--ease-out);
+  text-align: left;
+}
+
+.protocol-btn:hover {
+  border-color: var(--line-active);
+  color: var(--text-primary);
+  background: rgba(0, 140, 210, 0.14);
+  box-shadow: var(--arc-glow-sm);
+}
+
+.protocol-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--arc-bright);
+  flex-shrink: 0;
+}
+
+/* Live Timer Banner inside Rail */
+.active-timer-card {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--status-warn-soft);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.active-timer-card[hidden] {
+  display: none;
+}
+
+.timer-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.timer-card-label {
+  font-size: 0.72rem;
+  color: #fcd34d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timer-card-time {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  color: #fef3c7;
+}
+
+.rail-footer {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* Boot Overlay */
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at 50% 50%, #071931 0%, #02060d 72%);
+  transition: opacity 0.55s var(--ease-out), visibility 0.55s var(--ease-out);
+}
+
+.boot-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 212, 255, 0.16);
+  border-top-color: var(--arc-bright);
+  border-right-color: var(--arc-sky);
+  box-shadow: var(--arc-glow-md);
+  animation: spinRing 1.05s linear infinite;
+  display: grid;
+  place-items: center;
+}
+
+.boot-core {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #00d4ff 55%, transparent 100%);
+  box-shadow: var(--arc-glow-lg);
+}
+
+.boot-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.34em;
+  color: var(--text-primary);
+  text-shadow: 0 0 22px rgba(0, 212, 255, 0.65);
+}
+
+.boot-sub {
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--arc-ice);
+  opacity: 0.85;
+}
+
+.boot-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boot-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #00d4ff, #e6fbff);
+  transform-origin: left;
+  animation: bootProgress 0.85s var(--ease-out) forwards;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bootProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
